@@ -11,13 +11,13 @@ Ivey Business School
 Department of Electrical & Computer Engineering  
 Western University
 
-### **Address**
+## Address
 
 1151 Richmond St.  
 EFS Stores, TEB 40, Dock 59  
 London, Ontario, Canada N6A 5B9
 
-### **Contact Information**
+## Contact Information
 
 - **Email:** [joshua.pearce@uwo.ca](mailto:joshua.pearce@uwo.ca)
 - **Director:** [Free Appropriate Sustainability Technology (FAST) Research Group](https://www.appropedia.org/FAST)
