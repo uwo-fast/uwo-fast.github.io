@@ -194,6 +194,11 @@
 }
 
 /* A sign's printable PDF, in its status block. */
+/* Both sit outside Starlight's content styles, so give them its link colour. */
+.sign-status__pdf,
+.poster__pdf {
+	color: var(--sl-color-text-accent);
+}
 .sign-status__pdf {
 	flex-basis: 100%;
 	font-size: var(--sl-text-sm);
