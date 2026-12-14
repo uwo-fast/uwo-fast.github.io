@@ -90,6 +90,7 @@ export default defineConfig({
 			},
 			favicon: '/favicon.ico',
 			customCss: ['./src/styles/theme.css'],
+			routeMiddleware: './src/routeData.ts',
 			components: {
 				MarkdownContent: './src/components/MarkdownContent.astro',
 			},
