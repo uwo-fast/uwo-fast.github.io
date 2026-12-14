@@ -56,6 +56,24 @@
 .page > header.header .social-icons a {
 	color: #ffffff;
 }
+/* Below 50rem the search box collapses to an icon on the purple bar. */
+@media (max-width: 49.99rem) {
+	.page > header.header button[data-open-modal] {
+		color: #ffffff;
+	}
+}
+
+/* README badges share a paragraph and sit in a row, as on GitHub. Starlight
+ * makes every content image a block, which stacks them one per line. These
+ * match an image, bare or linked, with another before or after it in the
+ * paragraph; :has() cannot nest, hence four selectors. */
+.sl-markdown-content p > img:has(~ img, ~ a > img),
+.sl-markdown-content p > a:has(~ img, ~ a > img) > img,
+.sl-markdown-content p > :is(img, a:has(> img)) ~ img,
+.sl-markdown-content p > :is(img, a:has(> img)) ~ a > img {
+	display: inline-block;
+	vertical-align: middle;
+}
 
 /* Lab signs and equipment records ------------------------------------ */
 
