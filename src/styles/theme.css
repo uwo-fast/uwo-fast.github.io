@@ -56,6 +56,12 @@
 .page > header.header .social-icons a {
 	color: #ffffff;
 }
+/* Below 50rem the search box collapses to an icon on the purple bar. */
+@media (max-width: 49.99rem) {
+	.page > header.header button[data-open-modal] {
+		color: #ffffff;
+	}
+}
 
 /* Lab signs and equipment records ------------------------------------ */
 
