@@ -62,11 +62,15 @@ Add an entry to `src/data/projects.json`:
   "repo": "uwo-fast/repo-name",
   "area": "equipment",
   "description": "One line for its card.",
-  "image": "docs/images/photo.jpg"
+  "image": "docs/images/photo.jpg",
+  "status": "In use"
 }
 ```
 
-`area` is one of the ids in `src/data/areas.json`. The home page, the projects page
+`status` is shown on the card and is one of `In development` (being built, not
+ready), `Prototype` (built and working, still changing), `In use` (built and used in
+the lab) or `Published` (the design as published in a paper, no longer developed);
+any other value fails the build. `area` is one of the ids in `src/data/areas.json`. The home page, the projects page
 and the sidebar group projects by area, and hide an area with no projects. `image`
 is optional: a path in the repository to a picture for the project's card.
 
