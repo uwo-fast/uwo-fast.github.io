@@ -1,20 +1,11 @@
-/* Western University colours
- * Primary: Western Purple #4F2683, white
- * Secondary: Orchid #8F55E0, Deep Focus #201436, grey #818284
- * Accent: Tiger #F0A757 (kept for highlights, sparingly)
- */
-:root {
-	--western-purple: #4f2683;
-	--western-orchid: #8f55e0;
-	--western-deep-focus: #201436;
-	--western-grey: #818284;
-	--western-tiger: #f0a757;
-}
+/* Western University's colours (--western-*) come from western.css, which
+ * scripts/fetch-signs.sh copies from uwo-fast/uwo-fast branding/western/.
+ * Tiger is an accent: small details only, per Western's rules. */
 
 /* Dark theme (Starlight's default) */
 :root {
 	--sl-color-accent-low: #2a1a47;
-	--sl-color-accent: #8f55e0;
+	--sl-color-accent: var(--western-orchid);
 	--sl-color-accent-high: #e0d2f7;
 	--sl-color-white: #ffffff;
 	--sl-color-gray-1: #ece8f3;
@@ -28,8 +19,8 @@
 
 :root[data-theme='light'] {
 	--sl-color-accent-low: #e6dcf3;
-	--sl-color-accent: #4f2683;
-	--sl-color-accent-high: #201436;
+	--sl-color-accent: var(--western-purple);
+	--sl-color-accent-high: var(--western-deep-focus);
 	--sl-color-white: #201436;
 	--sl-color-gray-1: #2d2540;
 	--sl-color-gray-2: #463d5a;
@@ -200,4 +191,74 @@
 }
 .sl-markdown-content .project-grid a.project-card {
 	text-decoration: none;
+}
+
+/* A sign's printable PDF, in its status block. */
+.sign-status__pdf {
+	flex-basis: 100%;
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+}
+
+/* Recruiting posters on /join/ --------------------------------------- */
+
+.poster-list {
+	display: grid;
+	gap: 2rem;
+	margin-top: 1.5rem;
+}
+.poster {
+	display: grid;
+	grid-template-columns: minmax(0, 14rem) 1fr;
+	gap: 1.5rem;
+	align-items: start;
+}
+@media (max-width: 40rem) {
+	.poster {
+		grid-template-columns: 1fr;
+	}
+}
+.poster__image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.25rem;
+}
+.poster__body h3 {
+	margin: 0.1rem 0 0.2rem;
+	font-size: var(--sl-text-2xl);
+	color: var(--sl-color-white);
+}
+.poster__eyebrow,
+.poster__label {
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--sl-color-accent);
+}
+.poster__label {
+	margin: 0.9rem 0 0.2rem;
+}
+.poster__subtitle {
+	margin: 0;
+	color: var(--sl-color-gray-2);
+}
+.poster__details {
+	margin: 0.4rem 0 0;
+	font-weight: 600;
+	/* Tiger as an underline only: Western keeps accents to small details. */
+	text-decoration: underline var(--western-tiger) 2px;
+	text-underline-offset: 3px;
+}
+.poster ul {
+	margin: 0;
+	padding-inline-start: 1.1rem;
+	color: var(--sl-color-gray-2);
+}
+.poster__pdf {
+	display: inline-block;
+	margin-top: 0.9rem;
+	font-weight: 600;
 }

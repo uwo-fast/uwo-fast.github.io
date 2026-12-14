@@ -4,6 +4,7 @@
 // linking the source and the matching record. Other pages are unchanged.
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import { getCollection } from 'astro:content';
+import { PDF_RELEASE } from '../release';
 
 const { entry } = Astro.locals.starlightRoute;
 const data = entry.data;
@@ -55,6 +56,11 @@ if (kind) {
 				{data.last_updated && ` \u00b7 updated ${data.last_updated}`}
 			</span>
 			{data.equipment && <span class="sign-status__meta">{data.equipment}</span>}
+			{kind === 'sign' && (
+				<a class="sign-status__pdf" href={`${PDF_RELEASE}/${name}.pdf`}>
+					Printable PDF
+				</a>
+			)}
 		</div>
 	)
 }

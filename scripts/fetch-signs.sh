@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Pull the FAST lab signs and equipment records into the site's content.
+# Pull the FAST lab signs, equipment records, recruiting posters and Western
+# colours from uwo-fast/uwo-fast into the site.
 #
 # Runs in CI and locally, on purpose. Issue #2 was pages that built locally and
 # 404ed on Pages; the way to not repeat that is one code path for both.
@@ -100,4 +101,20 @@ sed -i -E \
     -e 's#\]\(([a-z0-9-]+)\.md\)#](/equipment/\1/)#g' \
     "$EQUIP"/*.md
 
-echo "fetched $(find "$SIGNS" -name '*.md' | wc -l) signs, $(find "$EQUIP" -name '*.md' | wc -l) equipment records"
+# The recruiting posters' sources, read by the /join/ page's poster list, and
+# Western's colours, which the theme uses. Both live in the same repository.
+POSTERS=src/data/posters
+rm -rf "$POSTERS"
+mkdir -p "$POSTERS"
+if [ -d "$SRC/posters" ]; then
+    for f in "$SRC"/posters/*.md; do
+        case "$(basename "$f")" in README.md) continue ;; esac
+        cp "$f" "$POSTERS/"
+    done
+fi
+if [ -f "$SRC/branding/western/western.css" ]; then
+    mkdir -p src/styles
+    cp "$SRC/branding/western/western.css" src/styles/western.css
+fi
+
+echo "fetched $(find "$SIGNS" -name '*.md' | wc -l) signs, $(find "$EQUIP" -name '*.md' | wc -l) equipment records, $(find "$POSTERS" -name '*.md' | wc -l) posters"
