@@ -9,13 +9,18 @@
 set -euo pipefail
 
 REPO="${SIGNS_REPO:-uwo-fast/uwo-fast}"
+URL="${SIGNS_URL:-https://github.com/${REPO}.git}"
 SRC="${SIGNS_SRC:-}"
 CLONE_DIR=""
 
 if [ -z "$SRC" ]; then
     CLONE_DIR="$(mktemp -d)"
     trap 'rm -rf "$CLONE_DIR"' EXIT
-    git clone --depth 1 "https://github.com/${REPO}.git" "$CLONE_DIR" 2>&1 | sed 's/^/  /'
+    # Each sign's date comes from its own last commit, so the clone needs the
+    # history. --depth 1 gives every file the date of the latest commit (#37);
+    # --filter=blob:none keeps every commit and fetches file contents for the
+    # checkout only.
+    git clone --filter=blob:none "$URL" "$CLONE_DIR" 2>&1 | sed 's/^/  /'
     SRC="$CLONE_DIR"
 fi
 
