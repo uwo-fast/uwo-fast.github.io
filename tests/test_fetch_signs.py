@@ -79,5 +79,48 @@ class SignDates(unittest.TestCase):
         self.assertEqual(self.updated("new"), 'last_updated: "2025-03-04"')
 
 
+class PostersAndColours(unittest.TestCase):
+    """The /join/ page and the theme read files fetch-signs.sh copies over."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.src = root / "src"
+        self.site = root / "site"
+        self.site.mkdir()
+        (self.src / "lab-signs").mkdir(parents=True)
+        (self.src / "lab-signs" / "sink.md").write_text(SIGN.format(title="Sink", slug="sink"))
+        (self.src / "equipment").mkdir()
+        (self.src / "equipment" / "sink.md").write_text(SIGN.format(title="Sink", slug="sink"))
+        (self.src / "posters").mkdir()
+        (self.src / "posters" / "sprout.md").write_text("---\ntitle: SPROUT\n---\n")
+        (self.src / "posters" / "README.md").write_text("# Posters\n")
+        (self.src / "branding" / "western").mkdir(parents=True)
+        (self.src / "branding" / "western" / "western.css").write_text(":root { --western-purple: #4f2683; }\n")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def fetch(self):
+        run = subprocess.run(
+            ["bash", str(SCRIPT)],
+            cwd=self.site,
+            capture_output=True,
+            text=True,
+            env={**os.environ, "SIGNS_SRC": str(self.src)},
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+
+    def test_posters_are_copied_without_the_readme(self):
+        self.fetch()
+        copied = sorted(p.name for p in (self.site / "src/data/posters").iterdir())
+        self.assertEqual(copied, ["sprout.md"])
+
+    def test_western_colours_are_copied(self):
+        self.fetch()
+        css = (self.site / "src/styles/western.css").read_text()
+        self.assertIn("--western-purple", css)
+
+
 if __name__ == "__main__":
     unittest.main()

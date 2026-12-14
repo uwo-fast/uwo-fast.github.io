@@ -26,3 +26,4 @@ London, Ontario, Canada N6A 5B9
 ---
 
 Feel free to reach out for more information about our research, collaborations, or opportunities within the group!
+To apply for a position, see [Join FAST](/join/).

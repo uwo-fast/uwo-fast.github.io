@@ -9,5 +9,7 @@ __pycache__/
 src/content/docs/projects/*/
 src/content/docs/signs/*.md
 src/content/docs/equipment/
+src/data/posters/
+src/styles/western.css
 public/projects/
 src/assets/projects/

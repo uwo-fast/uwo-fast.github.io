@@ -75,6 +75,13 @@ const projectGroups = areas
 	}))
 	.filter((group) => group.items.length > 0);
 
+// Western's colours are fetched, not copied by hand, so they cannot drift from
+// uwo-fast's branding/western/. Without them the header and accents have no
+// colour, so stop rather than build a site that looks broken.
+if (!existsSync('./src/styles/western.css')) {
+	throw new Error('src/styles/western.css is missing: run `npm run fetch` (scripts/fetch-signs.sh copies it)');
+}
+
 export default defineConfig({
 	site: 'https://uwo-fast.github.io',
 	// /signs/<slug>/ is printed onto QR codes; every page URL ends in a slash.
@@ -89,7 +96,7 @@ export default defineConfig({
 				alt: 'FAST',
 			},
 			favicon: '/favicon.ico',
-			customCss: ['./src/styles/theme.css'],
+			customCss: ['./src/styles/western.css', './src/styles/theme.css'],
 			routeMiddleware: './src/routeData.ts',
 			components: {
 				MarkdownContent: './src/components/MarkdownContent.astro',
@@ -101,6 +108,7 @@ export default defineConfig({
 				{ label: 'Home', link: '/' },
 				{ label: 'About', link: '/about/' },
 				{ label: 'Projects', items: [{ label: 'All projects', link: '/projects/' }, ...projectGroups] },
+				{ label: 'Join FAST', link: '/join/' },
 				{ label: 'Lab signs', link: '/signs/' },
 				{ label: 'Contact', link: '/contact/' },
 			],

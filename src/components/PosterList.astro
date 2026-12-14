@@ -1,0 +1,59 @@
+---
+// The recruiting posters, from their sources in uwo-fast/uwo-fast posters/
+// (copied in by scripts/fetch-signs.sh), with the built poster image and PDF
+// from the pdfs release. A poster whose photos are still placeholders is left
+// out: the public build would show empty image boxes.
+import { getCollection } from 'astro:content';
+import { PDF_RELEASE } from '../release';
+
+const all = await getCollection('posters');
+const hasPlaceholder = (p: (typeof all)[number]) => {
+	const { hero } = p.data;
+	return hero.panels ? hero.panels.some((panel) => !panel.image) : !hero.image;
+};
+const posters = all
+	.filter((p) => !hasPlaceholder(p))
+	// The general group poster first, then the projects by name.
+	.sort((a, b) =>
+		a.data.slug === 'join-fast' ? -1 : b.data.slug === 'join-fast' ? 1 : a.data.title.localeCompare(b.data.title)
+	);
+---
+
+<div class="poster-list not-content">
+	{
+		posters.map(({ data }) => (
+			<article class="poster" id={data.slug}>
+				<a class="poster__image" href={`${PDF_RELEASE}/poster-${data.slug}.pdf`}>
+					<img
+						src={`${PDF_RELEASE}/poster-${data.slug}.png`}
+						alt={`The ${data.title} recruiting poster`}
+						width="425"
+						height="550"
+						loading="lazy"
+					/>
+				</a>
+				<div class="poster__body">
+					<span class="poster__eyebrow">{data.eyebrow}</span>
+					<h3>{data.title}</h3>
+					<p class="poster__subtitle">{data.subtitle}</p>
+					{data.apply.details && <p class="poster__details">{data.apply.details.join(' · ')}</p>}
+					<p class="poster__label">What you would work on</p>
+					<ul>
+						{data.work.map((w) => (
+							<li>{w}</li>
+						))}
+					</ul>
+					<p class="poster__label">We are looking for</p>
+					<ul>
+						{data.looking_for.map((l) => (
+							<li>{l}</li>
+						))}
+					</ul>
+					<a class="poster__pdf" href={`${PDF_RELEASE}/poster-${data.slug}.pdf`}>
+						Poster (PDF)
+					</a>
+				</div>
+			</article>
+		))
+	}
+</div>
