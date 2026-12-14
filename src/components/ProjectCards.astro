@@ -27,6 +27,14 @@ function imageFor(dir: string) {
 	return match?.[1].default;
 }
 
+// #28: the vocabulary. A typo in projects.json fails the build, not the card.
+const statuses = ['In development', 'Prototype', 'In use', 'Published'];
+for (const p of projects) {
+	if (!statuses.includes(p.status)) {
+		throw new Error(`${p.repo}: status "${p.status}" is not one of ${statuses.join(', ')}`);
+	}
+}
+
 const groups = areas
 	.filter((a) => !area || a.id === area)
 	.map((a) => ({
@@ -58,6 +66,7 @@ const groups = areas
 							</div>
 						)}
 						<div class="project-card__body">
+							<span class="project-card__status">{p.status}</span>
 							<strong>{p.name}</strong>
 							<p>{p.description}</p>
 						</div>
